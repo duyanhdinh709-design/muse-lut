@@ -192,7 +192,7 @@ PACKS.forEach(p => {
 });
 
 function order(what, price) {
-  $("orderText").textContent = `Mình muốn mua ${what} của Khỉ LUT, giá ${price}.`;
+  $("orderText").textContent = `Mình muốn mua ${what} của Muse LUT, giá ${price}.`;
   $("contact").hidden = !CONFIG.contactUrl;
   if (CONFIG.contactUrl) $("contact").href = CONFIG.contactUrl;
   $("orderNote").textContent = CONFIG.contactUrl ? "Sao chép rồi gửi cho shop." : "Shop chưa mở nhận đơn.";
