@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khỉ LUT · Bộ màu cho video quay bằng điện thoại</title>
+<meta name="description" content="LUT cho video cà phê, du lịch, chân dung quay bằng điện thoại. Thử ngay trên ảnh của bạn.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khỉ LUT · Bộ màu cho video quay bằng điện thoại">
+<meta property="og:description" content="LUT cho video cà phê, du lịch, chân dung. Thử ngay trên ảnh của bạn.">
+<meta property="og:url" content="https://duyanhdinh709-design.github.io/khi-lut/">
+<meta property="og:image" content="https://duyanhdinh709-design.github.io/khi-lut/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">KHỈ LUT</a>
+  <nav><a href="#thu">Xem thử</a><a href="#looks">Bộ màu</a><a href="#gia">Giá</a><a href="#dung">Cách dùng</a><a href="#faq">Hỏi đáp</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Giữ lại <i>không khí</i><br>của khoảnh khắc.</h1>
+  <p>Năm màu cho video cà phê, du lịch, chân dung quay bằng điện thoại.</p>
+</section>
+
+<section id="thu">
+  <div class="stage" id="stage">
+    <canvas id="before"></canvas>
+    <canvas id="after"></canvas>
+    <div class="line" id="line"><span>⇆</span></div>
+    <b class="lb l">GỐC</b><b class="lb r" id="lookLabel"></b>
+    <input type="range" id="split" min="0" max="100" value="50" aria-label="So sánh trước và sau">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <div class="thumbs" id="thumbs"></div>
+    <label class="btn ghost">Thử trên ảnh của bạn<input type="file" id="file" accept="image/*" hidden></label>
+    <label class="power">Độ đậm <input type="range" id="power" min="0" max="100" value="100"></label>
+  </div>
+  <p class="note">Ảnh của bạn chỉ xử lý trên máy bạn, không tải lên đâu cả. Bản xem thử dùng cho ảnh thường (Rec.709).</p>
+</section>
+
+<section id="looks">
+  <h2>Bộ sưu tập</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="gia">
+  <h2>Chọn theo cảnh bạn hay quay</h2>
+  <div class="plans" id="plans"></div>
+  <p class="note">Mỗi màu gồm 4 file .cube: Rec.709 (quay thường), HLG (iPhone HDR), Apple Log, S-Log3.</p>
+</section>
+
+<section class="free">
+  <h2>Dùng thử miễn phí</h2>
+  <p>Tải Faded Film bản quay thường, thử trên clip của bạn trước khi mua.</p>
+  <a class="btn" href="free/KhiLUT-FadedFilm-free.cube" download="KhiLUT-FadedFilm-free.cube">Tải LUT tặng</a>
+</section>
+
+<section id="dung">
+  <h2>Dùng trên điện thoại với app VN</h2>
+  <ol class="steps">
+    <li><b>Lưu file .cube</b> vào điện thoại (ứng dụng Tệp). Nếu nhận file .zip thì giải nén trước.</li>
+    <li>Mở VN, đưa clip vào, <b>chạm vào clip</b> rồi chọn <b>Filter</b>.</li>
+    <li><b>Tạo thư mục mới</b>, bấm <b>Import Filter</b> và chọn file. Mỗi lần nhập một file.</li>
+    <li>Chạm vào màu vừa nhập, <b>chỉnh độ đậm</b> khoảng 60–100%.</li>
+  </ol>
+  <p class="note">Tên nút có thể khác đôi chút tuỳ phiên bản VN. Bạn cũng dùng được với CapCut máy tính, DaVinci Resolve, Premiere.</p>
+</section>
+
+<section id="faq">
+  <h2>Hỏi đáp</h2>
+  <details><summary>Tôi nên dùng file nào?</summary><p>Đa số trường hợp là file bắt đầu bằng 709 (quay bình thường). Bật HDR trên iPhone thì HLG. Quay Apple Log hoặc S-Log3 thì chọn đúng tên đó.</p></details>
+  <details><summary>Có cần chuyển sang Rec.709 trước không?</summary><p>Không. Bản Apple Log, S-Log3 và HLG đã chuyển sẵn, đừng chồng thêm LUT chuyển đổi.</p></details>
+  <details><summary>Dùng cho ảnh được không?</summary><p>Được, với app nào nhập được file .cube. Dùng bản Rec.709.</p></details>
+  <details><summary>Dùng cho video quảng cáo, làm thuê được không?</summary><p>Được. Chỉ không được bán lại hoặc chia sẻ file LUT.</p></details>
+  <details><summary>Kết quả có giống hệt ảnh mẫu không?</summary><p>Không hẳn. Màu còn phụ thuộc ánh sáng, phơi sáng và cân bằng trắng lúc quay.</p></details>
+</section>
+</main>
+
+<footer>© 2026 Khỉ LUT · Ảnh minh hoạ: Unsplash</footer>
+
+<dialog id="order">
+  <h3>Đặt mua</h3>
+  <p id="orderText"></p>
+  <button class="btn" id="copy">Sao chép nội dung đơn</button>
+  <a class="btn ghost" id="contact" hidden target="_blank" rel="noopener">Nhắn cho shop</a>
+  <p class="note" id="orderNote"></p>
+  <form method="dialog"><button class="btn ghost">Đóng</button></form>
+</dialog>
+
+<script src="config.js?v=5"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
