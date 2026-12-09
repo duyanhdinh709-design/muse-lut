@@ -125,32 +125,53 @@ function load(url) {
   img.src = url;
 }
 
+let group = GROUPS[0].id;
 function pick(i) {
   look = i;
   $("lookLabel").textContent = LOOKS[i].name.toUpperCase();
-  [...$("chips").children].forEach((b, j) => b.classList.toggle("on", i === j));
+  [...$("chips").children].forEach(b => b.classList.toggle("on", +b.dataset.i === i));
   render();
 }
 
-LOOKS.forEach((l, i) => {
-  const b = document.createElement("button");
-  b.textContent = l.name;
-  b.onclick = () => pick(i);
-  $("chips").append(b);
+// Chỉ dựng 10 màu của nhóm đang xem để điện thoại không bị nặng
+function show(id) {
+  group = id;
+  document.querySelectorAll(".groups button").forEach(b => b.classList.toggle("on", b.dataset.g === id));
+  $("chips").textContent = "";
+  $("grid").textContent = "";
+  LOOKS.forEach((l, i) => {
+    if (l.group !== id) return;
+    const n = $("chips").children.length;
+    const b = document.createElement("button");
+    b.textContent = l.name;
+    b.dataset.i = i;
+    b.onclick = () => pick(i);
+    $("chips").append(b);
 
-  const card = document.createElement("article");
-  card.className = "card";
-  card.innerHTML = `<canvas></canvas><div><small>0${i + 1}</small><h3>${l.name}</h3><p>${l.tag}</p><span>Xem thử</span></div>`;
-  card.onclick = () => { pick(i); $("thumbs").children[i % PHOTOS.length].click(); $("thu").scrollIntoView(); };
-  $("grid").append(card);
-  const img = new Image();
-  img.onload = () => {
-    const c = card.querySelector("canvas");
-    const pix = draw(c, img, 900);
-    paint(c, img.width > 1600 ? c : img, pix, 0, i, 1);
-  };
-  img.src = PHOTOS[i % PHOTOS.length];
-});
+    const scene = n % PHOTOS.length;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `<canvas></canvas><div><h3>${l.name}</h3><p>${l.tag}</p></div>`;
+    card.onclick = () => { pick(i); $("thumbs").children[scene].click(); $("thu").scrollIntoView(); };
+    $("grid").append(card);
+    const img = new Image();
+    img.onload = () => {
+      if (!card.isConnected) return;
+      const c = card.querySelector("canvas");
+      const pix = draw(c, img, 600);
+      paint(c, img, pix, 0, i, 1);
+    };
+    img.src = PHOTOS[scene];
+  });
+}
+
+document.querySelectorAll(".groups").forEach(box => GROUPS.forEach(g => {
+  const b = document.createElement("button");
+  b.textContent = g.name;
+  b.dataset.g = g.id;
+  b.onclick = () => { show(g.id); pick(LOOKS.findIndex(l => l.group === g.id)); };
+  box.append(b);
+}));
 
 const SCENES = ["Chân dung", "Hoàng hôn", "Phố đêm", "Du lịch", "Cà phê"];
 PHOTOS.forEach((src, i) => {
@@ -175,19 +196,15 @@ $("split").oninput = e => {
 $("power").oninput = render;
 $("file").onchange = e => { const f = e.target.files[0]; if (f) load(URL.createObjectURL(f)); };
 
-const name = id => LOOKS.find(l => l.id === id).name;
 const PACKS = [
-  { title: "Cà phê", looks: ["pastel", "faded-film"] },
-  { title: "Du lịch", looks: ["teal-orange", "golden-hour"] },
-  { title: "Chân dung", looks: ["golden-hour", "pastel"] },
-  { title: "Trọn bộ", looks: LOOKS.map(l => l.id), all: true }
+  { title: "Một nhóm phong cách", price: CONFIG.pricePack, text: "10 màu, bạn chọn 1 trong 10 nhóm" },
+  { title: "Trọn bộ", price: CONFIG.priceAll, text: "Đủ 60 màu", all: true }
 ];
 PACKS.forEach(p => {
-  const price = p.all ? CONFIG.priceAll : CONFIG.pricePack;
   const el = document.createElement("div");
   el.className = p.all ? "plan hot" : "plan";
-  el.innerHTML = `<h3>${p.title}</h3><div class="price">${price}</div><p>${p.all ? "Đủ 5 màu, thêm Bleach Bypass" : p.looks.map(name).join(" + ")}</p><button class="btn${p.all ? "" : " ghost"}">Đặt mua</button>`;
-  el.querySelector("button").onclick = () => order(p.all ? "trọn bộ 5 màu" : `gói ${p.title}`, price);
+  el.innerHTML = `<h3>${p.title}</h3><div class="price">${p.price}</div><p>${p.text}</p><button class="btn${p.all ? "" : " ghost"}">Đặt mua</button>`;
+  el.querySelector("button").onclick = () => order(p.all ? "trọn bộ 60 màu" : `nhóm ${GROUPS.find(g => g.id === group).name}`, p.price);
   $("plans").append(el);
 });
 
@@ -202,5 +219,6 @@ $("copy").onclick = () => navigator.clipboard.writeText($("orderText").textConte
   .then(() => $("orderNote").textContent = "Đã sao chép.")
   .catch(() => $("orderNote").textContent = "Không sao chép được, hãy bôi đen để chép.");
 
+show(group);
 pick(0);
 $("thumbs").firstChild.click();
