@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chọn đúng bản - Muse LUT</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1ea;color:#1f1d1a;font:16px/1.7 "Segoe UI",system-ui,sans-serif;padding:0 0 60px}
+.top{padding:22px 20px;text-align:center;font:400 18px Cambria,serif;letter-spacing:.35em}
+main{max-width:720px;margin:auto;padding:0 18px}
+h1{font:400 clamp(28px,7vw,44px)/1.2 Cambria,serif;text-align:center;margin:10px 0 8px}
+.sub{text-align:center;color:#8a847a;margin-bottom:26px}
+.note{background:#fff;border-left:4px solid #d9566f;padding:12px 16px;margin:18px 0;font-size:14px;color:#5a554d}
+.step{background:#fff;border-radius:18px;padding:22px 18px;margin:22px 0;box-shadow:0 2px 14px #0000000d}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d9566f;color:#fff;font-weight:700;margin-right:8px}
+.step h2{font-size:19px;display:flex;align-items:center;margin-bottom:6px}
+.step p{margin:4px 0 14px;color:#4a463f}
+.scr{margin:0 auto;background:#16151a;border-radius:26px;padding:10px;max-width:300px}
+.scr.pc{max-width:100%;border-radius:12px;padding:8px}
+.in{background:#fafafa;border-radius:18px;overflow:hidden;color:#222}
+.pc .in{border-radius:6px}
+.bar{background:#ece9e2;padding:9px 14px;font-size:13px;font-weight:600;text-align:center;color:#555}
+.body{padding:14px;display:flex;flex-direction:column;gap:9px;position:relative}
+.body.row{flex-direction:row;flex-wrap:wrap;justify-content:space-around}
+.it{position:relative;background:#fff;border:1px solid #e3dfd6;border-radius:10px;padding:10px 12px;font-size:14px}
+.row .it{text-align:center;min-width:0;flex:1;padding:8px 2px;font-size:11px;margin:0 3px}
+.row .it b{display:block;font-size:22px;font-weight:400}
+.ghost{color:#aaa;background:#f3f1ec}
+.hot{border:3px solid #d9566f;background:#fff0f3;font-weight:700;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px #d9566f33}}
+.hot .tag{position:absolute;right:-4px;top:-34px;background:#d9566f;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;z-index:2}
+.hot .tag:after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:6px solid transparent;border-top-color:#d9566f;border-bottom:0}
+.row .hot .tag{right:50%;translate:50% 0}
+.body{padding-top:26px}
+.slider{height:8px;border-radius:9px;background:linear-gradient(90deg,#d9566f 70%,#ddd 70%);margin:8px 4px}
+.cap{text-align:center;font-size:13px;color:#8a847a;margin-top:8px}
+.foot{text-align:center;margin-top:30px;font-size:14px;color:#8a847a}
+.btn{display:inline-block;background:#1f1d1a;color:#fff;padding:12px 22px;border-radius:99px;text-decoration:none;margin:5px}
+.grid{display:grid;gap:12px}.card{background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 2px 14px #0000000d}
+.card b{display:block;font-size:18px}.card span{color:#8a847a;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}td,th{padding:10px 12px;border-bottom:1px solid #eee;text-align:left}th{background:#ece9e2}
+</style></head><body>
+<div class="top">MUSE LUT</div><main><h1>Chọn đúng bản cho máy bạn</h1><p class="sub">Mỗi màu có 4 file. Chọn đúng bản thì màu mới đẹp.</p>
+<table><tr><th>Bản</th><th>Dùng khi</th></tr>
+<tr><td><b>709</b></td><td>Quay bình thường bằng iPhone, Android, máy ảnh. <b>Không chắc thì chọn bản này.</b></td></tr>
+<tr><td><b>HLG</b></td><td>iPhone quay HDR (cài đặt camera bật “HDR video”).</td></tr>
+<tr><td><b>AppleLog</b></td><td>iPhone 15 Pro trở lên quay Apple Log.</td></tr>
+<tr><td><b>SLog3</b></td><td>Máy Sony quay S-Log3.</td></tr></table>
+<div class="note">Thấy hình bị ám màu lạ hoặc cháy sáng nghĩa là chọn sai bản. Thử lại bản <b>709</b>.</div>
+<p class="foot"><a class="btn" href="index.html">← Về danh sách hướng dẫn</a></p></main></body></html>

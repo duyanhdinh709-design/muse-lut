@@ -197,7 +197,7 @@ $("power").oninput = render;
 $("file").onchange = e => { const f = e.target.files[0]; if (f) load(URL.createObjectURL(f)); };
 
 const PACKS = [
-  { title: "Một nhóm phong cách", price: CONFIG.pricePack, text: "10 màu, bạn chọn 1 trong 10 nhóm" },
+  { title: "Một nhóm phong cách", price: CONFIG.pricePack, text: "4-8 màu, bạn chọn 1 trong 10 nhóm" },
   { title: "Trọn bộ", price: CONFIG.priceAll, text: "Đủ 60 màu", all: true }
 ];
 PACKS.forEach(p => {

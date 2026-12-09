@@ -1,0 +1,41 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dùng LUT trong VN - Muse LUT</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1ea;color:#1f1d1a;font:16px/1.7 "Segoe UI",system-ui,sans-serif;padding:0 0 60px}
+.top{padding:22px 20px;text-align:center;font:400 18px Cambria,serif;letter-spacing:.35em}
+main{max-width:720px;margin:auto;padding:0 18px}
+h1{font:400 clamp(28px,7vw,44px)/1.2 Cambria,serif;text-align:center;margin:10px 0 8px}
+.sub{text-align:center;color:#8a847a;margin-bottom:26px}
+.note{background:#fff;border-left:4px solid #d9566f;padding:12px 16px;margin:18px 0;font-size:14px;color:#5a554d}
+.step{background:#fff;border-radius:18px;padding:22px 18px;margin:22px 0;box-shadow:0 2px 14px #0000000d}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d9566f;color:#fff;font-weight:700;margin-right:8px}
+.step h2{font-size:19px;display:flex;align-items:center;margin-bottom:6px}
+.step p{margin:4px 0 14px;color:#4a463f}
+.scr{margin:0 auto;background:#16151a;border-radius:26px;padding:10px;max-width:300px}
+.scr.pc{max-width:100%;border-radius:12px;padding:8px}
+.in{background:#fafafa;border-radius:18px;overflow:hidden;color:#222}
+.pc .in{border-radius:6px}
+.bar{background:#ece9e2;padding:9px 14px;font-size:13px;font-weight:600;text-align:center;color:#555}
+.body{padding:14px;display:flex;flex-direction:column;gap:9px;position:relative}
+.body.row{flex-direction:row;flex-wrap:wrap;justify-content:space-around}
+.it{position:relative;background:#fff;border:1px solid #e3dfd6;border-radius:10px;padding:10px 12px;font-size:14px}
+.row .it{text-align:center;min-width:0;flex:1;padding:8px 2px;font-size:11px;margin:0 3px}
+.row .it b{display:block;font-size:22px;font-weight:400}
+.ghost{color:#aaa;background:#f3f1ec}
+.hot{border:3px solid #d9566f;background:#fff0f3;font-weight:700;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px #d9566f33}}
+.hot .tag{position:absolute;right:-4px;top:-34px;background:#d9566f;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;z-index:2}
+.hot .tag:after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:6px solid transparent;border-top-color:#d9566f;border-bottom:0}
+.row .hot .tag{right:50%;translate:50% 0}
+.body{padding-top:26px}
+.slider{height:8px;border-radius:9px;background:linear-gradient(90deg,#d9566f 70%,#ddd 70%);margin:8px 4px}
+.cap{text-align:center;font-size:13px;color:#8a847a;margin-top:8px}
+.foot{text-align:center;margin-top:30px;font-size:14px;color:#8a847a}
+.btn{display:inline-block;background:#1f1d1a;color:#fff;padding:12px 22px;border-radius:99px;text-decoration:none;margin:5px}
+.grid{display:grid;gap:12px}.card{background:#fff;border-radius:16px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 2px 14px #0000000d}
+.card b{display:block;font-size:18px}.card span{color:#8a847a;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}td,th{padding:10px 12px;border-bottom:1px solid #eee;text-align:left}th{background:#ece9e2}
+</style></head><body>
+<div class="top">MUSE LUT</div><main><h1>Dùng LUT trong VN</h1><p class="sub">App VN Video Editor trên điện thoại</p>
+<div class="note">Hình dưới là <b>minh hoạ</b> để bạn biết bấm vào đâu. Giao diện app thật có thể khác chút tuỳ phiên bản, hãy tìm nút có tên giống ở ô <b>màu hồng có mũi tên</b>. </div>
+<div class="step"><h2><span class="num">1</span>Chép file màu vào điện thoại</h2><p>Giải nén gói zip bạn nhận qua Zalo, bạn sẽ thấy các file đuôi <b>.cube</b>. Với điện thoại, chọn file bắt đầu bằng <b>709</b> (nếu quay bình thường). Bấm giữ file và lưu vào <b>Tệp / Files / Tải xuống</b>.</p><div class="scr"><div class="in"><div class="bar">Tệp &gt; Tải xuống</div><div class="body"><div class="it ghost">HUONG-DAN.txt</div><div class="it hot"><span class="tag">Chọn file 709</span>709_BleachBypass.cube</div><div class="it ghost">HLG_BleachBypass.cube</div><div class="it ghost">AppleLog_BleachBypass.cube</div></div></div></div></div><div class="step"><h2><span class="num">2</span>Mở VN và chọn clip</h2><p>Mở app VN, bấm dấu <b>+</b> để tạo dự án, chọn clip của bạn rồi bấm <b>Tiếp / Bắt đầu chỉnh sửa</b>.</p><div class="scr"><div class="in"><div class="bar">VN</div><div class="body"><div class="it hot"><span class="tag">Bấm đây</span>＋  Dự án mới</div><div class="it ghost">Dự án gần đây 1</div><div class="it ghost">Dự án gần đây 2</div></div></div></div></div><div class="step"><h2><span class="num">3</span>Chạm vào clip trên dòng thời gian</h2><p>Chạm một lần vào đoạn clip ở dưới màn hình để chọn nó (viền clip sáng lên). Thanh công cụ sẽ hiện ra bên dưới.</p><div class="scr"><div class="in"><div class="bar">Dòng thời gian</div><div class="body"><div class="it hot"><span class="tag">Chạm vào clip</span>▭▭▭ clip của bạn ▭▭▭</div><div class="it ghost">Thanh công cụ hiện ra ở dưới</div></div></div></div></div><div class="step"><h2><span class="num">4</span>Chọn Bộ lọc (Filter)</h2><p>Vuốt thanh công cụ sang trái nếu chưa thấy, rồi bấm <b>Bộ lọc / Filter</b>.</p><div class="scr"><div class="in"><div class="bar">Thanh công cụ</div><div class="body row"><div class="it ghost"><b>✂</b>Tách</div><div class="it ghost"><b>⏱</b>Tốc độ</div><div class="it hot"><span class="tag">Bấm Bộ lọc</span><b>🎨</b>Bộ lọc</div><div class="it ghost"><b>◐</b>Chỉnh màu</div></div></div></div></div><div class="step"><h2><span class="num">5</span>Tạo thư mục mới</h2><p>Trong phần Bộ lọc, bấm <b>Tạo thư mục mới</b> (New folder) để đựng các màu của shop.</p><div class="scr"><div class="in"><div class="bar">Bộ lọc</div><div class="body"><div class="it hot"><span class="tag">Bấm đây</span>＋  Tạo thư mục mới</div><div class="it ghost">Bộ lọc có sẵn của VN</div></div></div></div></div><div class="step"><h2><span class="num">6</span>Nhập file màu (Import Filter)</h2><p>Bấm <b>Import Filter</b> rồi chọn file <b>.cube</b> bạn đã lưu ở bước 1. Mỗi lần nhập được một file, muốn thêm màu nào thì làm lại bước này.</p><div class="scr"><div class="in"><div class="bar">Thư mục MuseLUT</div><div class="body"><div class="it hot"><span class="tag">Bấm rồi chọn file .cube</span>Import Filter</div><div class="it ghost">709_BleachBypass.cube</div></div></div></div></div><div class="step"><h2><span class="num">7</span>Chỉnh độ đậm cho vừa mắt</h2><p>Chạm vào màu vừa nhập để áp vào clip. Kéo thanh <b>cường độ</b> về khoảng <b>60-100%</b>. Xong bấm dấu ✓.</p><div class="scr"><div class="in"><div class="bar">Cường độ</div><div class="body"><div class="it hot"><span class="tag">Màu đang dùng</span>709_BleachBypass</div><div class="slider"></div><div class="cap">Kéo thanh này để chỉnh độ đậm</div></div></div></div></div><p class="foot">Làm chưa được? Nhắn shop qua Zalo, shop hỗ trợ ngay.<br><br><a class="btn" href="index.html">← Về danh sách hướng dẫn</a></p></main></body></html>
